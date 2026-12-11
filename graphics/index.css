@@ -1,0 +1,104 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Reset y configuración base */
+html, body { width: 100%; height: 100%; background: transparent; overflow: hidden; font-family: 'Arial', sans-serif; }
+
+/* Contenedor principal - posición y sombra */
+.marcador-wrap { position: absolute; top: 50px; left: 50%; transform: translateX(-50%); display: inline-flex; flex-direction: column; align-items: center; width: max-content; gap: 0; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.5)); transition: opacity .3s ease, transform .3s ease; }
+.marcador-wrap.oculto { opacity: 0; transform: translateX(-50%) translateY(-30px); pointer-events: none; }
+
+/* Tarjeta del marcador - forma de hemisferio con perspectiva */
+.marcador { display: flex; align-items: stretch; height: 86px; width: max-content; position: relative; border-radius: 14px 14px 0 0; perspective: 500px; }
+
+/* Sombras graduadas debajo del marcador y centro */
+.marcador::after, .centro::after { content: ''; position: absolute; inset: 0; z-index: 5; border-radius: inherit; background: linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.12) 14%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.08) 75%, rgba(0,0,0,0.18) 100%); pointer-events: none; }
+
+/* Logo - tamaño fijo con sombra */
+.logo { width: 140px; height: 140px; object-fit: contain; flex-shrink: 0; position: relative; z-index: 6; filter: drop-shadow(0 3px 5px rgba(0,0,0,0.6)); transition: opacity 0.2s ease; }
+.logo.wash-hidden, .nombre.wash-hidden { opacity: 0; } /* Oculto durante animación wash */
+
+/* Bloques de equipo con gradiente de color */
+.bloque { flex: 0 0 auto; display: flex; align-items: center; gap: 10px; padding: 0 50px; }
+.bloque-home { padding-left: 2px; background: linear-gradient(to right, var(--home-dark, #7a1f1f) 0px, var(--home-dark, #7a1f1f) 90px, var(--home-color, #c0392b) 80%); border-top-left-radius: 14px; }
+.bloque-away { padding-right: 2px; background: linear-gradient(to left, var(--away-dark, #1f5c22) 0px, var(--away-dark, #1f5c22) 90px, var(--away-color, #3fae44) 80%); border-top-right-radius: 14px; }
+
+/* Nombre del equipo - texto blanco con sombra */
+.nombre { display: block; flex: 1; text-align: center; white-space: nowrap; color: #fff; font-size: 40px; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; text-shadow: 0 2px 4px rgba(0,0,0,0.35); transition: opacity 0.2s ease; transform: scaleX(0.85); transform-origin: center; }
+
+/* Centro adaptativo */
+.centro {
+  background: #e2e5e8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0;
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 14px 14px;
+}
+.periodo { font-size: 20px; font-weight: 700; color: #222; text-transform: uppercase; }
+.tiempo { font-size: 30px; font-weight: 800; color: #111; font-variant-numeric: tabular-nums; }
+
+/* Modo texto: muestra "DESCANSO" / "FINAL" en lugar de reloj */
+.centro.modo-texto .periodo {
+  display: none;
+}
+.centro.modo-texto .tiempo {
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Scores (puntos) - números grandes laterales */
+.score { width: 104px; background: #d3d6d9; display: flex; align-items: center; justify-content: center; font-size: 52px; font-weight: 800; color: #161616; position: relative; z-index: 2; transition: transform .15s ease; }
+.score-home { border-right: 2px solid rgba(0,0,0,0.1); }
+.score-away { border-left: 2px solid rgba(0,0,0,0.1); }
+
+/* --- Animaciones de gol --- */
+
+/* Bump: rebote pequeño al anotar */
+.score.anim-bump { transform: scale(1.15); } /* Agranda 15% */
+
+/* Flash: destello de color */
+@keyframes goalFlash { 0% { background: #d3d6d9; box-shadow: none; } 25% { background: #ffd23f; box-shadow: 0 0 22px 8px rgba(255,210,63,0.85); } 100% { background: #d3d6d9; box-shadow: none; } }
+.score.anim-flash { animation: goalFlash .6s ease; } /* 0.6s de duración */
+
+/* Slide: desliza el número hacia arriba */
+@keyframes goalSlide { 0% { transform: translateY(-70px); opacity: 0; } 55% { transform: translateY(10px); opacity: 1; } 100% { transform: translateY(0); opacity: 1; } }
+.score.anim-slide { animation: goalSlide .5s ease; } /* 0.5s, parece subir */
+
+/* Glow: brillo progresivo */
+@keyframes goalGlow { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,0); filter: brightness(1); } 35% { box-shadow: 0 0 28px 10px rgba(255,255,255,0.8); filter: brightness(1.25); } 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0); filter: brightness(1); } }
+.score.anim-glow { animation: goalGlow 1s ease; } /* 1s, pulso de brillo */
+
+/* Tilt: inclinación 3D */
+@keyframes goalTilt { 0% { transform: rotateX(0deg) scale(1); } 30% { transform: rotateX(22deg) scale(1.08); } 60% { transform: rotateX(-12deg) scale(1.03); } 100% { transform: rotateX(0deg) scale(1); } }
+.score.anim-tilt { animation: goalTilt .6s ease; transform-style: preserve-3d; } /* Efecto 3D */
+
+/* --- Efecto wash (teñido completo) --- */
+
+/* Capa de teñido que cubre el marcador */
+.goal-wash { position: absolute; top: 0; height: 100%; left: 0; width: 100%; z-index: 15; display: flex; align-items: center; justify-content: center; overflow: hidden; pointer-events: none; }
+.goal-wash.dir-right { border-top-right-radius: 14px; } /* Recorta esquina derecha */
+.goal-wash.dir-left { border-top-left-radius: 14px; } /* Recorta esquina izquierda */
+
+ /* Fondo del wash - gradiente + color de equipo */
+.wash-bg { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0.12) 14%, rgba(255,255,255,0) 40%, rgba(0,0,0,0.08) 75%, rgba(0,0,0,0.18) 100%), var(--wash-color, #c0392b); clip-path: inset(0 100% 0 0); } /* Empieza oculto a la derecha */
+
+ /* Contenido wash - texto "GOL!" y escudo */
+.wash-content { position: absolute; inset: 0; z-index: 16; display: flex; align-items: center; justify-content: center; gap: 16px; opacity: 0; pointer-events: none; }
+.wash-crest { width: 84px; height: 84px; object-fit: contain; opacity: 0.72; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
+.wash-label { font-size: 44px; font-weight: 900; font-style: italic; letter-spacing: 3px; color: #fff; text-shadow: 0 0 14px rgba(255,255,255,0.85), 0 2px 4px rgba(0,0,0,0.6); }
+
+/* Animación wipe derecha: crece desde el borde izquierdo */
+@keyframes goalWashWipeRight { 0% { clip-path: inset(0 100% 0 0); } 30% { clip-path: inset(0 0 0 0); } 70% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+.goal-wash.dir-right .wash-bg { animation: goalWashWipeRight 2.4s ease forwards; } /* 2.4s, efecto arrastre */
+
+ /* Animación wipe izquierda: crece desde el borde derecho */
+@keyframes goalWashWipeLeft { 0% { clip-path: inset(0 0 0 100%); } 30% { clip-path: inset(0 0 0 0); } 70% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 0 0 100%); } }
+.goal-wash.dir-left .wash-bg { animation: goalWashWipeLeft 2.4s ease forwards; } /* Idéntica pero invertida */
+
+/* Animación contenido wash: aparece/desaparece "GOL!" */
+@keyframes goalWashContent { 0% { opacity: 0; transform: scale(0.7); } 30% { opacity: 0; transform: scale(0.7); } 40% { opacity: 1; transform: scale(1.05); } 50% { transform: scale(1); } 65% { opacity: 1; } 78% { opacity: 0; } 100% { opacity: 0; } }
+#washContent.active { animation: goalWashContent 2.4s ease forwards; } /* Se activa con clase 'active' del JS */

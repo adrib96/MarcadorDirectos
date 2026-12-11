@@ -1,0 +1,101 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "default": {},
+  "properties": {
+    "visible": {
+      "type": "boolean",
+      "default": true
+    },
+    "quickMode": {
+      "type": "boolean",
+      "default": false
+    },
+    "period": {
+      "type": "string",
+      "default": "1st"
+    },
+    "goalAnimation": {
+      "type": "string",
+      "default": "bump"
+    },
+    "timer": {
+      "type": "object",
+      "default": {},
+      "properties": {
+        "minutes": {
+          "type": "number",
+          "default": 0
+        },
+        "seconds": {
+          "type": "number",
+          "default": 0
+        },
+        "running": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "home": {
+      "type": "object",
+      "default": {},
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "LOCAL"
+        },
+        "color": {
+          "type": "string",
+          "default": "#c0392b"
+        },
+        "color2": {
+          "type": "string",
+          "default": ""
+        },
+        "logo": {
+          "type": "string",
+          "default": ""
+        },
+        "logoScale": {
+          "type": "number",
+          "default": 1
+        },
+        "score": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    },
+    "away": {
+      "type": "object",
+      "default": {},
+      "properties": {
+        "name": {
+          "type": "string",
+          "default": "VISITANTE"
+        },
+        "color": {
+          "type": "string",
+          "default": "#3fae44"
+        },
+        "color2": {
+          "type": "string",
+          "default": ""
+        },
+        "logo": {
+          "type": "string",
+          "default": ""
+        },
+        "logoScale": {
+          "type": "number",
+          "default": 1
+        },
+        "score": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    }
+  }
+}

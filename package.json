@@ -1,0 +1,32 @@
+{
+  "name": "marcador-balonmano",
+  "version": "1.0.0",
+  "description": "Marcador de balonmano personalizable para streaming con NodeCG",
+  "homepage": "",
+  "author": "",
+  "files": [
+    "dashboard",
+    "graphics",
+    "extension",
+    "schemas"
+  ],
+  "nodecg": {
+    "compatibleRange": "^1.1.1 || ^2.0.0",
+    "dashboardPanels": [
+      {
+        "name": "control",
+        "title": "Panel de Control",
+        "file": "panel.html",
+        "width": 6,
+        "headerColor": "#2b3440"
+      }
+    ],
+    "graphics": [
+      {
+        "file": "index.html",
+        "width": 1920,
+        "height": 1080
+      }
+    ]
+  }
+}
